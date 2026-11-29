@@ -1,0 +1,6 @@
+{
+  "name": "LoveConnect",
+  "description": "A romantic, modern dating app for adults (18+) with swipe discovery, mutual matching, real-time chat, voice & video calling, safety controls, and premium membership.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

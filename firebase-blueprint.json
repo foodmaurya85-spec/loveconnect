@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account, age 18+ verification, safety settings, discovery filters, and subscription plan",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "dateOfBirth": { "type": "string", "description": "YYYY-MM-DD verified 18+" },
+        "ageVerified18Plus": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "PENDING", "VERIFIED"] },
+        "planTier": { "type": "string", "enum": ["FREE", "PREMIUM"] },
+        "dailyLikesRemaining": { "type": "integer" },
+        "superLikesRemaining": { "type": "integer" },
+        "boostActiveUntilMs": { "type": "integer" },
+        "preferredDistanceKm": { "type": "integer" },
+        "minAgeFilter": { "type": "integer" },
+        "maxAgeFilter": { "type": "integer" },
+        "genderFilter": { "type": "string", "enum": ["ALL", "WOMEN", "MEN", "NON_BINARY"] },
+        "hideDistance": { "type": "boolean" },
+        "hideOnlineStatus": { "type": "boolean" },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "pushMatchesEnabled": { "type": "boolean" },
+        "pushMessagesEnabled": { "type": "boolean" },
+        "pushCallsEnabled": { "type": "boolean" },
+        "blockedUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "dateOfBirth", "ageVerified18Plus", "verificationStatus", "planTier",
+        "dailyLikesRemaining", "superLikesRemaining", "boostActiveUntilMs", "preferredDistanceKm",
+        "minAgeFilter", "maxAgeFilter", "genderFilter", "hideDistance", "hideOnlineStatus",
+        "readReceiptsEnabled", "pushMatchesEnabled", "pushMessagesEnabled", "pushCallsEnabled",
+        "blockedUserIds", "createdAt", "updatedAt"
+      ]
+    },
+    "DatingProfile": {
+      "title": "DatingProfile",
+      "description": "Public discoverable adult (18+) dating profile with coarse city location only and zero PII",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["Woman", "Man", "Non-binary"] },
+        "city": { "type": "string" },
+        "approxLatBucket": { "type": "number" },
+        "approxLngBucket": { "type": "number" },
+        "profession": { "type": "string" },
+        "education": { "type": "string" },
+        "bio": { "type": "string" },
+        "relationshipGoal": { "type": "string", "enum": ["Serious Relationship", "Friendship", "Marriage"] },
+        "interests": { "type": "array" },
+        "languages": { "type": "array" },
+        "photoKeys": { "type": "array" },
+        "verifiedBadge": { "type": "boolean" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "RECENT", "HIDDEN"] },
+        "boostedUntilMs": { "type": "integer" },
+        "discoverable": { "type": "boolean" },
+        "reportCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "displayName", "age", "gender", "city", "approxLatBucket", "approxLngBucket",
+        "profession", "education", "bio", "relationshipGoal", "interests", "languages", "photoKeys",
+        "verifiedBadge", "onlineStatus", "boostedUntilMs", "discoverable", "reportCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SwipeDecision": {
+      "title": "SwipeDecision",
+      "description": "User swipe history record supporting Premium undo",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetPhotoKey": { "type": "string" },
+        "targetAge": { "type": "integer" },
+        "action": { "type": "string", "enum": ["LIKE", "PASS", "SUPER_LIKE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetUserId", "targetName", "targetPhotoKey", "targetAge", "action", "createdAt", "updatedAt"]
+    },
+    "IncomingLike": {
+      "title": "IncomingLike",
+      "description": "Like or Super Like sent from one user to another",
+      "type": "object",
+      "properties": {
+        "fromUserId": { "type": "string" },
+        "toUserId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromAge": { "type": "integer" },
+        "fromCity": { "type": "string" },
+        "fromPhotoKey": { "type": "string" },
+        "superLike": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDING", "MATCHED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "toUserId", "fromName", "fromAge", "fromCity", "fromPhotoKey", "superLike", "status", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Mutual match conversation metadata",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "userAId": { "type": "string" },
+        "userBId": { "type": "string" },
+        "userAName": { "type": "string" },
+        "userBName": { "type": "string" },
+        "userAPhotoKey": { "type": "string" },
+        "userBPhotoKey": { "type": "string" },
+        "userAAge": { "type": "integer" },
+        "userBAge": { "type": "integer" },
+        "lastMessage": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "typingUserId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "UNMATCHED", "BLOCKED"] },
+        "unreadCountA": { "type": "integer" },
+        "unreadCountB": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantUids", "userAId", "userBId", "userAName", "userBName",
+        "userAPhotoKey", "userBPhotoKey", "userAAge", "userBAge", "lastMessage",
+        "lastMessageSenderId", "typingUserId", "status", "unreadCountA", "unreadCountB",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text, image, or voice message in a match room",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VOICE"] },
+        "mediaLabel": { "type": "string" },
+        "voiceDurationSec": { "type": "integer" },
+        "readByRecipient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "senderId", "participantUids", "text", "messageType", "mediaLabel", "voiceDurationSec", "readByRecipient", "createdAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Voice or video call signaling session between matched users",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "CONNECTED", "ENDED", "REJECTED"] },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "callerId", "callerName", "calleeId", "calleeName", "participantUids", "callType", "status", "durationSec", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification feed entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATCH", "LIKE", "MESSAGE", "CALL", "SAFETY"] },
+        "relatedId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "relatedId", "readFlag", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "User safety report for moderation and fake profile detection",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "reason": { "type": "string", "enum": ["FAKE_PROFILE", "INAPPROPRIATE_PHOTOS", "HARASSMENT", "UNDERAGE_SUSPECTED", "SPAM"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUserId", "reason", "details", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account settings, age verification, and subscription state"
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/DatingProfile" },
+      "description": "Public discoverable adult (18+) dating profiles"
+    },
+    "/users/{userId}/swipes/{targetUserId}": {
+      "schema": { "$ref": "#/entities/SwipeDecision" },
+      "description": "User swipe actions for filtering and undo"
+    },
+    "/incomingLikes/{likeId}": {
+      "schema": { "$ref": "#/entities/IncomingLike" },
+      "description": "Likes and Super Likes directed to a recipient"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Mutual matches between two adult users"
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a mutual match conversation"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Voice and video call signaling sessions"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User activity notifications"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "User safety and moderation reports"
+    }
+  }
+}
